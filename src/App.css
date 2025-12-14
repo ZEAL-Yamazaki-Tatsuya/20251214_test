@@ -1,0 +1,811 @@
+/* TodoAppルートコンポーネントのスタイル - Requirements: 5.1 */
+
+.app {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: var(--spacing-xxl);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: var(--spacing-xxl);
+  padding-top: var(--spacing-xxl);
+}
+
+.app-header h1 {
+  font-size: var(--font-size-xxlarge);
+  font-weight: 700;
+  color: var(--color-white);
+  margin: 0;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  letter-spacing: -0.5px;
+}
+
+.app-main {
+  background: var(--color-white);
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--shadow-lg);
+  padding: var(--spacing-xxl);
+  flex: 1;
+}
+
+/* TodoInputコンポーネントのスタイル - Requirements: 5.1, 5.2 */
+
+.todo-input-form {
+  margin-bottom: var(--spacing-xxl);
+}
+
+.todo-input-container {
+  display: flex;
+  gap: var(--spacing-md);
+  align-items: stretch;
+}
+
+.todo-input {
+  flex: 1;
+  padding: var(--spacing-md) var(--spacing-lg);
+  font-size: var(--font-size-base);
+  border: var(--border-width-thick) solid var(--color-border);
+  border-radius: var(--border-radius-sm);
+  transition: all var(--transition-base);
+  background: var(--color-white);
+}
+
+.todo-input:hover {
+  border-color: var(--color-primary);
+}
+
+.todo-input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+}
+
+.todo-input-error {
+  border-color: var(--color-danger);
+}
+
+.todo-input-error:focus {
+  box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1);
+}
+
+.todo-add-button {
+  padding: var(--spacing-md) var(--spacing-xl);
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  color: var(--color-white);
+  background-color: var(--color-primary);
+  border: none;
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  white-space: nowrap;
+  box-shadow: var(--shadow-sm);
+}
+
+.todo-add-button:hover {
+  background-color: var(--color-primary-hover);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+.todo-add-button:active {
+  background-color: var(--color-primary-active);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(0);
+}
+
+.todo-add-button:disabled {
+  background-color: var(--color-text-muted);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.todo-input-error-message {
+  margin-top: var(--spacing-sm);
+  color: var(--color-danger);
+  font-size: var(--font-size-small);
+  font-weight: 500;
+}
+
+/* TodoListコンポーネントのスタイル - Requirements: 5.1 */
+
+.todo-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.todo-list-empty {
+  text-align: center;
+  padding: var(--spacing-xxxl) var(--spacing-lg);
+  color: var(--color-text-muted);
+}
+
+.todo-list-empty p {
+  margin: 0;
+  font-size: var(--font-size-large);
+  font-weight: 500;
+}
+
+/* TodoItemコンポーネントのスタイル - Requirements: 5.1, 5.2 */
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+  background: var(--color-background-light);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--border-radius-sm);
+  transition: all var(--transition-base);
+}
+
+.todo-item:hover {
+  background: var(--color-background);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-1px);
+}
+
+.todo-item-checkbox {
+  width: 1.25rem;
+  height: 1.25rem;
+  cursor: pointer;
+  accent-color: var(--color-primary);
+  transition: transform var(--transition-fast);
+}
+
+.todo-item-checkbox:hover {
+  transform: scale(1.1);
+}
+
+.todo-item-checkbox:active {
+  transform: scale(0.95);
+}
+
+.todo-item-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  min-width: 0;
+}
+
+.todo-item-description {
+  flex: 1;
+  font-size: var(--font-size-base);
+  color: var(--color-text-primary);
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  transition: all var(--transition-base);
+}
+
+.todo-item-description.completed {
+  text-decoration: line-through;
+  color: var(--color-text-muted);
+  opacity: 0.7;
+}
+
+.todo-item-edit-input {
+  flex: 1;
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-size: var(--font-size-base);
+  border: var(--border-width-thick) solid var(--color-primary);
+  border-radius: var(--border-radius-sm);
+  transition: all var(--transition-base);
+}
+
+.todo-item-edit-input:hover {
+  border-color: var(--color-primary-hover);
+}
+
+.todo-item-edit-input:focus {
+  outline: none;
+  border-color: var(--color-primary-hover);
+  box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+}
+
+.todo-item-actions {
+  display: flex;
+  gap: var(--spacing-sm);
+  flex-shrink: 0;
+}
+
+.todo-item-button {
+  padding: var(--spacing-sm) var(--spacing-lg);
+  font-size: var(--font-size-small);
+  font-weight: 600;
+  border: var(--border-width) solid transparent;
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  white-space: nowrap;
+}
+
+.todo-item-edit-button {
+  color: var(--color-primary);
+  background-color: transparent;
+  border-color: var(--color-primary);
+}
+
+.todo-item-edit-button:hover {
+  background-color: rgba(74, 144, 226, 0.1);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.todo-item-edit-button:active {
+  transform: translateY(0);
+}
+
+.todo-item-delete-button {
+  color: var(--color-danger);
+  background-color: transparent;
+  border-color: var(--color-danger);
+}
+
+.todo-item-delete-button:hover {
+  background-color: rgba(231, 76, 60, 0.1);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.todo-item-delete-button:active {
+  transform: translateY(0);
+}
+
+.todo-item-save-button {
+  color: var(--color-white);
+  background-color: var(--color-success);
+  border-color: var(--color-success);
+  box-shadow: var(--shadow-sm);
+}
+
+.todo-item-save-button:hover {
+  background-color: var(--color-success-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.todo-item-save-button:active {
+  transform: translateY(0);
+  box-shadow: var(--shadow-sm);
+}
+
+.todo-item-cancel-button {
+  color: var(--color-text-secondary);
+  background-color: transparent;
+  border-color: var(--color-text-muted);
+}
+
+.todo-item-cancel-button:hover {
+  background-color: var(--color-background);
+  border-color: var(--color-text-secondary);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.todo-item-cancel-button:active {
+  transform: translateY(0);
+}
+
+/* インタラクティブフィードバックの追加スタイル - Requirements: 5.2 */
+
+/* ボタンの無効状態 */
+.todo-item-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* ローディング状態のアニメーション */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.loading {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* フェードインアニメーション */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.todo-item {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* エラーメッセージのアニメーション */
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+.todo-input-error-message {
+  animation: shake 0.3s ease-out, fadeIn 0.3s ease-out;
+}
+
+/* チェックボックスのカスタムスタイル強化 */
+.todo-item-checkbox:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ボタンのリップル効果 */
+.todo-item-button,
+.todo-add-button {
+  position: relative;
+  overflow: hidden;
+}
+
+.todo-item-button::after,
+.todo-add-button::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.todo-item-button:active::after,
+.todo-add-button:active::after {
+  width: 200px;
+  height: 200px;
+}
+
+/* 入力フィールドのプレースホルダースタイル */
+.todo-input::placeholder,
+.todo-item-edit-input::placeholder {
+  color: var(--color-text-muted);
+  opacity: 0.7;
+  transition: opacity var(--transition-base);
+}
+
+.todo-input:focus::placeholder,
+.todo-item-edit-input:focus::placeholder {
+  opacity: 0.5;
+}
+
+/* ホバー時のツールチップ効果 */
+.todo-item-button {
+  position: relative;
+}
+
+.todo-item-button:hover {
+  z-index: 1;
+}
+
+/* 選択テキストのスタイル */
+::selection {
+  background-color: rgba(74, 144, 226, 0.3);
+  color: var(--color-text-primary);
+}
+
+/* レスポンシブデザイン - Requirements: 5.1 */
+
+/* タブレット（768px以下） */
+@media (max-width: 768px) {
+  .app {
+    padding: var(--spacing-xl);
+  }
+
+  .app-header h1 {
+    font-size: 2rem;
+  }
+
+  .app-main {
+    padding: var(--spacing-xl);
+  }
+}
+
+/* モバイル（600px以下） */
+@media (max-width: 600px) {
+  .app {
+    padding: var(--spacing-lg);
+  }
+
+  .app-header {
+    padding-top: var(--spacing-lg);
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .app-header h1 {
+    font-size: var(--font-size-xlarge);
+  }
+
+  .app-main {
+    padding: var(--spacing-lg);
+    border-radius: var(--border-radius-sm);
+  }
+
+  .todo-input-form {
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .todo-input-container {
+    flex-direction: column;
+    gap: var(--spacing-md);
+  }
+
+  .todo-input {
+    width: 100%;
+  }
+
+  .todo-add-button {
+    width: 100%;
+    padding: var(--spacing-lg);
+  }
+
+  .todo-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+  }
+
+  .todo-item-content {
+    width: 100%;
+  }
+
+  .todo-item-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .todo-item-button {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+/* 小型モバイル（400px以下） */
+@media (max-width: 400px) {
+  .app {
+    padding: var(--spacing-md);
+  }
+
+  .app-main {
+    padding: var(--spacing-md);
+  }
+
+  .app-header h1 {
+    font-size: var(--font-size-large);
+  }
+
+  .todo-input,
+  .todo-add-button {
+    font-size: var(--font-size-small);
+  }
+
+  .todo-item {
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+
+  .todo-item-actions {
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+
+  .todo-item-button {
+    width: 100%;
+    padding: var(--spacing-md);
+  }
+
+  .todo-item-description {
+    font-size: var(--font-size-small);
+  }
+}
+
+/* 大画面（1200px以上） */
+@media (min-width: 1200px) {
+  .app {
+    max-width: 900px;
+  }
+
+  .app-header h1 {
+    font-size: 3rem;
+  }
+}
+
+/* プリント用スタイル */
+@media print {
+  body {
+    background: white;
+  }
+
+  .app {
+    max-width: 100%;
+    padding: 0;
+  }
+
+  .app-header {
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .app-main {
+    box-shadow: none;
+    border: var(--border-width) solid var(--color-border);
+  }
+
+  .todo-input-form,
+  .todo-item-actions {
+    display: none;
+  }
+
+  .todo-item {
+    break-inside: avoid;
+  }
+}
+
+/* 縮小モーション設定を尊重 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ErrorBoundaryコンポーネントのスタイル - Requirements: 5.3 */
+
+.error-boundary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: var(--spacing-xl);
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.error-boundary-content {
+  background: var(--color-white);
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--shadow-lg);
+  padding: var(--spacing-xxl);
+  max-width: 600px;
+  text-align: center;
+}
+
+.error-boundary-content h2 {
+  color: var(--color-danger);
+  font-size: var(--font-size-xlarge);
+  margin: 0 0 var(--spacing-lg) 0;
+}
+
+.error-boundary-content p {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-base);
+  margin: 0 0 var(--spacing-xl) 0;
+  line-height: 1.6;
+}
+
+.error-details {
+  margin: var(--spacing-xl) 0;
+  text-align: left;
+  background: var(--color-background-light);
+  border-radius: var(--border-radius-sm);
+  padding: var(--spacing-md);
+}
+
+.error-details summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  padding: var(--spacing-sm);
+  user-select: none;
+}
+
+.error-details summary:hover {
+  color: var(--color-primary);
+}
+
+.error-details pre {
+  margin: var(--spacing-md) 0 0 0;
+  padding: var(--spacing-md);
+  background: var(--color-white);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--border-radius-sm);
+  overflow-x: auto;
+  font-size: var(--font-size-small);
+  color: var(--color-danger);
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.error-reset-button {
+  padding: var(--spacing-md) var(--spacing-xxl);
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  color: var(--color-white);
+  background-color: var(--color-primary);
+  border: none;
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  box-shadow: var(--shadow-sm);
+}
+
+.error-reset-button:hover {
+  background-color: var(--color-primary-hover);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+.error-reset-button:active {
+  background-color: var(--color-primary-active);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+  .error-boundary {
+    padding: var(--spacing-lg);
+  }
+
+  .error-boundary-content {
+    padding: var(--spacing-xl);
+  }
+
+  .error-boundary-content h2 {
+    font-size: var(--font-size-large);
+  }
+
+  .error-reset-button {
+    width: 100%;
+  }
+}
+
+/* ストレージエラー表示のスタイル - Requirements: 5.3 */
+
+.storage-error {
+  margin-bottom: var(--spacing-xl);
+  animation: fadeIn 0.3s ease-out;
+}
+
+.storage-error-content {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+  background-color: #fff3cd;
+  border: var(--border-width-thick) solid #ffc107;
+  border-radius: var(--border-radius-sm);
+  box-shadow: var(--shadow-sm);
+}
+
+.storage-error-icon {
+  font-size: var(--font-size-large);
+  flex-shrink: 0;
+}
+
+.storage-error-message {
+  flex: 1;
+  color: #856404;
+  font-size: var(--font-size-base);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.storage-error-close {
+  padding: var(--spacing-sm);
+  background: transparent;
+  border: none;
+  color: #856404;
+  font-size: var(--font-size-large);
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: var(--border-radius-sm);
+  transition: all var(--transition-base);
+  flex-shrink: 0;
+  line-height: 1;
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.storage-error-close:hover {
+  background-color: rgba(133, 100, 4, 0.1);
+  transform: scale(1.1);
+}
+
+.storage-error-close:active {
+  transform: scale(0.95);
+}
+
+@media (max-width: 600px) {
+  .storage-error-content {
+    padding: var(--spacing-md);
+    gap: var(--spacing-sm);
+  }
+
+  .storage-error-message {
+    font-size: var(--font-size-small);
+  }
+}
+
+/* アクセシビリティ - スクリーンリーダー専用テキスト - Requirements: 5.4 */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* フォーカス可視性の強化 - Requirements: 5.4 */
+
+*:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: var(--border-radius-sm);
+}
+
+/* キーボードナビゲーション用のスキップリンク */
+
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: var(--color-primary);
+  color: var(--color-white);
+  padding: var(--spacing-md) var(--spacing-lg);
+  text-decoration: none;
+  border-radius: var(--border-radius-sm);
+  z-index: 100;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* リストのアクセシビリティスタイル */
+
+.todo-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.todo-list li {
+  list-style: none;
+}
